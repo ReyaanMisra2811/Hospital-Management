@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAYS Hospital | Hospital Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="backdrop-orb backdrop-orb-one"></div>
+    <div class="backdrop-orb backdrop-orb-two"></div>
+    <div class="grain-layer"></div>
+
+    <div class="page-shell">
+        <aside class="side-rail panel">
+            <div class="brand-stack">
+                <p class="eyebrow">DBS Group Assignment</p>
+                <h1 class="brand-word">RAYS Hospital</h1>
+                <p class="brand-copy">
+                    A formal, integrated hospital management presentation workspace built from the given SQL schema,
+                    sample data, joins, stored procedure, function, and triggers.
+                </p>
+            </div>
+
+            <nav class="side-nav">
+                <button class="nav-button active" type="button" data-target="overviewSection">Overview</button>
+                <button class="nav-button" type="button" data-target="schemaSection">Schema</button>
+                <button class="nav-button" type="button" data-target="managementSection">Management</button>
+                <button class="nav-button" type="button" data-target="recordsSection">Records</button>
+                <button class="nav-button" type="button" data-target="caseboardSection">Caseboard</button>
+                <button class="nav-button" type="button" data-target="sqlSection">SQL Intelligence</button>
+            </nav>
+
+            <div class="rail-card">
+                <p class="eyebrow">Presentation Notes</p>
+                <h2>Everything is linked together.</h2>
+                <p>
+                    Use the schema section to explain the database design, the caseboard to show relationships,
+                    and the SQL lab to demonstrate the procedure, function, and triggers live.
+                </p>
+                <div class="rail-chip-row">
+                    <span>8 tables</span>
+                    <span>1 procedure</span>
+                    <span>1 function</span>
+                    <span>2 triggers</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-stage">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Formal Frontend Showcase</p>
+                    <h2>Hospital Management System</h2>
+                </div>
+
+                <div class="topbar-actions">
+                    <label class="search-field" for="searchInput">
+                        <span class="field-label">Search Data</span>
+                        <input
+                            id="searchInput"
+                            type="search"
+                            placeholder="Search by patient, doctor, diagnosis, phone, bill, medicine or status"
+                        >
+                    </label>
+                    <button class="secondary-button" id="resetDataButton" type="button">Reset Demo Data</button>
+                </div>
+            </header>
+
+            <section class="hero-section panel" id="overviewSection">
+                <div class="hero-copy-block">
+                    <p class="eyebrow">Integrated SQL Storytelling</p>
+                    <h2>RAYS Hospital Management System for a polished classroom demonstration.</h2>
+                    <p class="hero-copy">
+                        This frontend mirrors the SQL assignment data and showcases how patients, doctors,
+                        appointments, treatments, prescriptions, pharmacy, billing, and staff all work together.
+                        It also demonstrates the SQL programming features inside the same interface.
+                    </p>
+
+                    <div class="hero-action-row">
+                        <button class="primary-button" id="openManagementButton" type="button">Open Management Console</button>
+                        <button class="primary-button" id="startDemoButton" type="button">Open Patient Caseboard</button>
+                        <button class="secondary-button" id="openSqlButton" type="button">Jump to SQL Lab</button>
+                    </div>
+
+                    <div class="hero-badge-row">
+                        <span class="hero-badge">Assignment snapshot: 22 Apr 2026</span>
+                        <span class="hero-badge">Procedure call included</span>
+                        <span class="hero-badge">Live query results</span>
+                    </div>
+                </div>
+
+                <div class="hero-side-grid">
+                    <article class="hero-note-card">
+                        <p class="eyebrow">Suggested Demo Flow</p>
+                        <ol class="demo-list">
+                            <li>Explain the schema cards and table relationships.</li>
+                            <li>Show the records section to prove each table is populated.</li>
+                            <li>Use the caseboard to trace one patient end to end.</li>
+                            <li>Run the SQL procedure, function, and triggers in the SQL lab.</li>
+                        </ol>
+                    </article>
+
+                    <article class="hero-note-card">
+                        <p class="eyebrow">What This Includes</p>
+                        <ul class="summary-list">
+                            <li>Exact insert records from the provided SQL file</li>
+                            <li>The `CALL BookAppointment(...)` result already reflected</li>
+                            <li>All member queries rendered with live joined results</li>
+                            <li>Trigger simulation that auto-generates billing and updates appointment status</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="metrics-grid" id="metricGrid" aria-label="Dashboard metrics"></section>
+
+            <section class="panel flow-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Relationship Spine</p>
+                        <h2>How the database modules connect across the hospital workflow</h2>
+                    </div>
+                </div>
+                <div class="flow-grid" id="integrationLane"></div>
+            </section>
+
+            <section class="panel section-block" id="schemaSection">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Schema Coverage</p>
+                        <h2>All table definitions represented from the SQL assignment</h2>
+                    </div>
+                    <p class="section-note">
+                        Each card below summarizes the columns, keys, and responsibilities from the original schema.
+                    </p>
+                </div>
+                <div class="schema-grid" id="schemaGrid"></div>
+            </section>
+
+            <section class="panel section-block" id="managementSection">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Management Console</p>
+                        <h2>Add, edit, and delete hospital records from one proper app interface</h2>
+                    </div>
+                    <p class="section-note">
+                        Choose a module, manage the record in the form, and the rest of the hospital system updates immediately.
+                    </p>
+                </div>
+
+                <div class="entity-switcher" id="entitySwitcher"></div>
+
+                <div class="management-layout">
+                    <article class="management-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Record Editor</p>
+                                <h3 id="managementFormTitle"></h3>
+                            </div>
+                            <button class="secondary-button" id="cancelEditButton" type="button">Clear Form</button>
+                        </div>
+                        <p class="muted-copy" id="managementFormCopy"></p>
+
+                        <form class="crud-form" id="crudForm">
+                            <div class="crud-grid" id="managementFields"></div>
+                            <div class="crud-submit-row">
+                                <button class="primary-button" id="crudSubmitButton" type="submit">Save Record</button>
+                            </div>
+                        </form>
+
+                        <p class="feedback-note" id="crudFeedback">
+                            Select any module above to create new records or edit existing ones live during your demo.
+                        </p>
+                    </article>
+
+                    <article class="management-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Record Manager</p>
+                                <h3 id="managementTableTitle"></h3>
+                            </div>
+                            <span class="count-chip" id="managementCountChip"></span>
+                        </div>
+                        <p class="muted-copy" id="managementTableCopy"></p>
+
+                        <div class="management-meta-row" id="managementMetaRow"></div>
+
+                        <div class="table-shell">
+                            <table class="data-table">
+                                <thead id="managementHead"></thead>
+                                <tbody id="managementBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel section-block" id="recordsSection">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Operational Records</p>
+                        <h2>Live frontend views for every table in the database</h2>
+                    </div>
+                    <p class="section-note">
+                        The tables below use the SQL data directly, including the additional appointment created by the stored procedure call.
+                    </p>
+                </div>
+
+                <div class="records-grid">
+                    <article class="table-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Table</p>
+                                <h3>Patient</h3>
+                            </div>
+                            <span class="count-chip" id="patientCountChip"></span>
+                        </div>
+                        <div class="table-shell">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Full Name</th>
+                                        <th>Gender</th>
+                                        <th>Age</th>
+                                        <th>Blood Group</th>
+                                        <th>Phone</th>
+                                        <th>Address</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientTableBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="table-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Table</p>
+                                <h3>Doctor</h3>
+                            </div>
+                            <span class="count-chip" id="doctorCountChip"></span>
+                        </div>
+                        <div class="table-shell">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Doctor Name</th>
+                                        <th>Specialization</th>
+                                        <th>Phone</th>
+                                        <th>Room No</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="doctorTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="subtable-block">
+                            <div class="card-heading compact">
+                                <div>
+                                    <p class="eyebrow">Table</p>
+                                    <h3>Staff</h3>
+                                </div>
+                                <span class="count-chip" id="staffCountChip"></span>
+                            </div>
+                            <div class="table-shell">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Staff Name</th>
+                                            <th>Role</th>
+                                            <th>Phone</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="staffTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="table-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Table</p>
+                                <h3>Appointment</h3>
+                            </div>
+                            <span class="count-chip" id="appointmentCountChip"></span>
+                        </div>
+                        <div class="table-shell">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentTableBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="table-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Table</p>
+                                <h3>Treatment</h3>
+                            </div>
+                            <span class="count-chip" id="treatmentCountChip"></span>
+                        </div>
+                        <div class="table-shell">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Diagnosis</th>
+                                        <th>Treatment Date</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="treatmentTableBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="table-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Table</p>
+                                <h3>Billing</h3>
+                            </div>
+                            <span class="count-chip" id="billingCountChip"></span>
+                        </div>
+                        <div class="table-shell">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bill ID</th>
+                                        <th>Patient</th>
+                                        <th>Treatment ID</th>
+                                        <th>Total Amount</th>
+                                        <th>Payment Status</th>
+                                        <th>Bill Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billingTableBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="table-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">Table</p>
+                                <h3>Pharmacy</h3>
+                            </div>
+                            <span class="count-chip" id="pharmacyCountChip"></span>
+                        </div>
+                        <div class="table-shell">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Treatment ID</th>
+                                        <th>Medicine Name</th>
+                                        <th>Quantity</th>
+                                        <th>Price Per Unit</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pharmacyTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="subtable-block">
+                            <div class="card-heading compact">
+                                <div>
+                                    <p class="eyebrow">Table</p>
+                                    <h3>Prescription</h3>
+                                </div>
+                                <span class="count-chip" id="prescriptionCountChip"></span>
+                            </div>
+                            <div class="table-shell">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Treatment ID</th>
+                                            <th>Doctor</th>
+                                            <th>Prescription Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="prescriptionTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel section-block" id="caseboardSection">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Integrated Patient Caseboard</p>
+                        <h2>Show one patient across the whole hospital workflow</h2>
+                    </div>
+
+                    <label class="select-field" for="focusPatientSelect">
+                        <span class="field-label">Choose Patient</span>
+                        <select id="focusPatientSelect"></select>
+                    </label>
+                </div>
+
+                <div class="caseboard-grid">
+                    <article class="focus-card" id="patientSnapshotCard"></article>
+                    <article class="focus-card" id="caseAppointments"></article>
+                    <article class="focus-card" id="caseClinical"></article>
+                    <article class="focus-card" id="caseFinance"></article>
+                </div>
+            </section>
+
+            <section class="panel section-block" id="sqlSection">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SQL Intelligence</p>
+                        <h2>Queries, stored procedure, function, and trigger demonstrations</h2>
+                    </div>
+                    <p class="section-note">
+                        This section turns the assignment logic into an explainable, demo-friendly frontend experience.
+                    </p>
+                </div>
+
+                <div class="sql-object-grid">
+                    <article class="sql-object-card">
+                        <p class="eyebrow">Stored Procedure</p>
+                        <h3>BookAppointment</h3>
+                        <pre class="code-block" id="procedureSnippet"></pre>
+                    </article>
+
+                    <article class="sql-object-card">
+                        <p class="eyebrow">Function</p>
+                        <h3>GetTotalBill</h3>
+                        <pre class="code-block" id="functionSnippet"></pre>
+                    </article>
+
+                    <article class="sql-object-card">
+                        <p class="eyebrow">Triggers</p>
+                        <h3>AutoBilling + UpdateAppointmentStatus</h3>
+                        <pre class="code-block" id="triggerSnippet"></pre>
+                    </article>
+                </div>
+
+                <div class="sql-lab-grid">
+                    <article class="query-browser">
+                        <div class="query-menu" id="queryMenu"></div>
+
+                        <div class="query-view panel-inset">
+                            <div class="query-meta">
+                                <p class="eyebrow">Selected Query</p>
+                                <h3 id="queryTitle"></h3>
+                                <p id="queryDescription" class="muted-copy"></p>
+                            </div>
+
+                            <pre class="code-block compact-code" id="querySql"></pre>
+
+                            <div class="table-shell compact-shell">
+                                <table class="data-table">
+                                    <thead id="queryHead"></thead>
+                                    <tbody id="queryBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="sql-actions">
+                        <div class="action-card">
+                            <p class="eyebrow">Procedure Demo</p>
+                            <h3>Create an appointment through `BookAppointment`</h3>
+                            <form class="action-form" id="procedureForm">
+                                <label class="field-group" for="procedurePatient">
+                                    <span class="field-label">Patient</span>
+                                    <select id="procedurePatient" required></select>
+                                </label>
+
+                                <label class="field-group" for="procedureDoctor">
+                                    <span class="field-label">Doctor</span>
+                                    <select id="procedureDoctor" required></select>
+                                </label>
+
+                                <div class="field-row">
+                                    <label class="field-group" for="procedureDate">
+                                        <span class="field-label">Date</span>
+                                        <input id="procedureDate" type="date" required>
+                                    </label>
+
+                                    <label class="field-group" for="procedureTime">
+                                        <span class="field-label">Time</span>
+                                        <input id="procedureTime" type="time" required>
+                                    </label>
+                                </div>
+
+                                <button class="primary-button wide-button" type="submit">Run Stored Procedure</button>
+                            </form>
+                            <p class="feedback-note" id="procedureFeedback">
+                                Use this to simulate the procedure inserting a new row into the appointment table.
+                            </p>
+                        </div>
+
+                        <div class="action-card">
+                            <p class="eyebrow">Function Demo</p>
+                            <h3>Calculate a patient total using `GetTotalBill(p_id)`</h3>
+                            <div class="action-form">
+                                <label class="field-group" for="functionPatient">
+                                    <span class="field-label">Patient</span>
+                                    <select id="functionPatient"></select>
+                                </label>
+
+                                <button class="secondary-button wide-button" id="runFunctionButton" type="button">
+                                    Run SQL Function
+                                </button>
+
+                                <div class="result-callout" id="functionOutput">
+                                    Select a patient and run the function to see the billing total.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <p class="eyebrow">Trigger Demo</p>
+                            <h3>Insert treatment and fire both triggers</h3>
+                            <form class="action-form" id="triggerForm">
+                                <label class="field-group" for="triggerPatient">
+                                    <span class="field-label">Patient</span>
+                                    <select id="triggerPatient" required></select>
+                                </label>
+
+                                <label class="field-group" for="triggerDoctor">
+                                    <span class="field-label">Doctor</span>
+                                    <select id="triggerDoctor" required></select>
+                                </label>
+
+                                <label class="field-group" for="triggerDiagnosis">
+                                    <span class="field-label">Diagnosis</span>
+                                    <input id="triggerDiagnosis" type="text" placeholder="Example: Follow-up review" required>
+                                </label>
+
+                                <label class="field-group" for="triggerDate">
+                                    <span class="field-label">Treatment Date</span>
+                                    <input id="triggerDate" type="date" required>
+                                </label>
+
+                                <label class="field-group" for="triggerNotes">
+                                    <span class="field-label">Notes</span>
+                                    <textarea id="triggerNotes" rows="3" placeholder="Clinical note for the treatment entry"></textarea>
+                                </label>
+
+                                <button class="primary-button wide-button" type="submit">Insert Treatment and Fire Triggers</button>
+                            </form>
+                            <p class="feedback-note" id="triggerFeedback">
+                                The frontend will add a treatment record, create a pending billing row, and complete matching appointments.
+                            </p>
+                        </div>
+
+                        <div class="action-card">
+                            <p class="eyebrow">Execution Log</p>
+                            <h3>Recent SQL events in this demo session</h3>
+                            <div class="event-log" id="eventLog"></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <footer class="panel footer-panel">
+                <p>
+                    RAYS Hospital presentation workspace built around the SQL assignment data so you can explain the
+                    schema, the inserted records, the joins, and the SQL programming constructs from one polished frontend.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
